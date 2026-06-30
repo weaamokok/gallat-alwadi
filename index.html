@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>غلة الوادي للصناعات الغذائية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1F4D2B;
+      --green-mid:   #3A7D44;
+      --green-pale:  #edf7ef;
+      --gold:        #D4A437;
+      --gold-light:  #F2C66D;
+      --gold-pale:   #fdf8ec;
+      --text-dark:   #1a2e1a;
+      --text-mid:    #4a6a4a;
+      --text-light:  #7a9a7a;
+      --bg:          #ffffff;
+      --bg-soft:     #f9fbf9;
+      --border:      #e4ede5;
+      --shadow-sm:   0 2px 12px rgba(31,77,43,.07);
+      --shadow-md:   0 6px 28px rgba(31,77,43,.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      height: 72px;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-mid);
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 600;
+      transition: color .2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--green-dark); }
+
+    .lang-toggle {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text-mid);
+      font-family: 'Cairo', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+      letter-spacing: .03em;
+    }
+
+    .lang-toggle:hover {
+      background: var(--green-dark);
+      color: #fff;
+      border-color: var(--green-dark);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      max-height: 900px;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 72px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32L28 66zm0-4l24-14V22L28 6 4 22v26l24 14z' fill='%231F4D2B'/%3E%3Cpath d='M28 100L0 84V52l28-16 28 16v32L28 100zm0-4l24-14V56L28 42 4 56v26l24 14z' fill='%231F4D2B'/%3E%3C/svg%3E");
+      background-size: 60px 106px;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      top: -280px; left: -200px;
+      background: radial-gradient(circle, rgba(212,164,55,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      max-width: 1100px;
+      width: 100%;
+      padding: 20px 6%;
+    }
+
+    .hero-visual { flex-shrink: 0; }
+
+    .hero-visual img {
+      width: 280px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 40px rgba(31,77,43,.15));
+    }
+
+    .hero-text { flex: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-pale);
+      color: var(--green-mid);
+      font-size: .82rem;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      letter-spacing: .03em;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green-mid);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      color: var(--green-dark);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em { font-style: normal; color: var(--gold); }
+
+    .hero-slogan {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--text-mid);
+      font-weight: 500;
+      margin-bottom: 40px;
+      padding-right: 18px;
+      border-right: 3px solid var(--gold);
+      line-height: 1.7;
+    }
+
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 32px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .25s;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary { background: var(--green-dark); color: #fff; }
+    .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(31,77,43,.2); }
+
+    .btn-outline { border-color: var(--border); color: var(--text-dark); background: transparent; }
+    .btn-outline:hover { border-color: var(--green-dark); color: var(--green-dark); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-light);
+      font-size: .72rem;
+      animation: bob 2s infinite;
+    }
+    .scroll-hint svg { width: 18px; height: 18px; }
+    @keyframes bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ── PILLARS ── */
+    #pillars {
+      padding: 52px 6%;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pillars-row {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      max-width: 1000px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .pillar {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      padding: 24px 20px;
+      border-left: 1px solid var(--border);
+    }
+    .pillar:last-child { border-left: none; }
+
+    .pillar-icon { font-size: 1.8rem; margin-bottom: 10px; }
+
+    .pillar-label {
+      font-size: .9rem;
+      color: var(--text-mid);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* ── SECTIONS shared ── */
+    section { padding: 96px 6%; }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--green-pale);
+      color: var(--green-mid);
+      font-size: .78rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      letter-spacing: .04em;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 600px;
+      margin-bottom: 52px;
+      line-height: 1.8;
+    }
+
+    .center { text-align: center; margin-inline: auto; }
+
+    /* ── VISION & MISSION ── */
+    #about { background: var(--bg); }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .vm-card {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 44px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow .3s;
+    }
+
+    .vm-card:hover { box-shadow: var(--shadow-md); }
+
+    .vm-card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--green-mid), var(--gold-light));
+      border-radius: 0 20px 20px 0;
+    }
+
+    .vm-icon {
+      width: 52px; height: 52px;
+      background: var(--green-pale);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .vm-card h3 { font-size: 1.3rem; font-weight: 800; color: var(--green-dark); margin-bottom: 12px; }
+    .vm-card p  { color: var(--text-mid); font-size: .98rem; line-height: 1.95; }
+
+    /* ── VALUES ── */
+    #values { background: var(--bg-soft); }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .value-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: all .28s;
+    }
+
+    .value-card:hover { border-color: var(--green-mid); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .value-card:hover .value-icon { background: var(--green-pale); border-color: var(--green-mid); }
+
+    .value-icon {
+      width: 48px; height: 48px;
+      background: var(--gold-pale);
+      border: 1.5px solid #e8d8a0;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+      transition: all .28s;
+    }
+
+    .value-card h4 { font-size: 1.05rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; }
+    .value-card p  { font-size: .92rem; color: var(--text-mid); line-height: 1.85; }
+
+    /* ── GOALS ── */
+    #goals { background: var(--bg); }
+
+    .goals-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 64px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .goals-intro { position: sticky; top: 100px; }
+    .goals-intro .section-subtitle { margin-bottom: 0; }
+
+    .goals-accent {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      padding: 18px 22px;
+      background: var(--green-pale);
+      border-radius: 14px;
+      color: var(--green-dark);
+      font-size: .9rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .goals-accent span { font-size: 1.5rem; flex-shrink: 0; }
+
+    .goals-list { display: grid; gap: 14px; }
+
+    .goal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      transition: all .25s;
+    }
+
+    .goal-item:hover { border-color: var(--green-mid); background: var(--green-pale); }
+
+    .goal-num {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      background: var(--green-dark);
+      color: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: .82rem;
+      margin-top: 2px;
+    }
+
+    .goal-item p { color: var(--text-dark); font-size: .97rem; line-height: 1.75; }
+
+    /* ── SLOGAN ── */
+    #slogan {
+      padding: 80px 6%;
+      background: var(--green-dark);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #slogan::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32L28 66zm0-4l24-14V22L28 6 4 22v26l24 14z' fill='%23D4A437'/%3E%3Cpath d='M28 100L0 84V52l28-16 28 16v32L28 100zm0-4l24-14V56L28 42 4 56v26l24 14z' fill='%23D4A437'/%3E%3C/svg%3E");
+      background-size: 56px 100px;
+    }
+
+    .slogan-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+    .slogan-mark  { font-size: 3rem; line-height: 1; color: var(--gold); opacity: .5; margin-bottom: 8px; }
+
+    #slogan blockquote {
+      font-size: clamp(1.3rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.6;
+      quotes: none;
+    }
+
+    #slogan blockquote em { font-style: normal; color: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      padding: 56px 6% 28px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-logo img { height: 70px; width: auto; object-fit: contain; margin-bottom: 16px; }
+    .footer-brand p  { font-size: .92rem; line-height: 1.9; color: var(--text-mid); max-width: 320px; }
+
+    .footer-col h5 { color: var(--green-dark); font-size: .95rem; font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { color: var(--text-mid); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--green-dark); }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      text-align: center;
+      font-size: .82rem;
+      color: var(--text-light);
+    }
+
+    /* ── LTR OVERRIDES (English) ── */
+    [dir="ltr"] .hero-slogan {
+      border-right: none;
+      border-left: 3px solid var(--gold);
+      padding-right: 0;
+      padding-left: 18px;
+    }
+
+    [dir="ltr"] .vm-card::after {
+      right: auto;
+      left: 0;
+      border-radius: 20px 0 0 20px;
+    }
+
+    [dir="ltr"] .pillar {
+      border-left: none;
+      border-right: 1px solid var(--border);
+    }
+
+    [dir="ltr"] .pillar:last-child { border-right: none; }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--green-dark);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── DRAWER ── */
+    .drawer {
+      position: fixed;
+      top: 72px; right: 0; left: 0; bottom: 0;
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(12px);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    [dir="ltr"] .drawer { transform: translateX(-100%); }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 700;
+      transition: color .2s;
+    }
+
+    .drawer a:hover { color: var(--green-dark); }
+
+    .drawer .lang-toggle {
+      font-size: 1rem;
+      padding: 8px 24px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { flex-direction: column; gap: 20px; text-align: center; }
+      .hero-visual img { width: 180px; }
+      .hero-slogan { border-right: none; border-top: 3px solid var(--gold); padding-right: 0; padding-top: 14px; }
+      [dir="ltr"] .hero-slogan { border-left: none; border-top: 3px solid var(--gold); padding-left: 0; }
+      .hero-cta { justify-content: center; }
+      .goals-layout { grid-template-columns: 1fr; gap: 36px; }
+      .goals-intro { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .vm-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .pillar { border-left: none; border-bottom: 1px solid var(--border); }
+      [dir="ltr"] .pillar { border-right: none; border-bottom: 1px solid var(--border); }
+      .pillar:last-child { border-bottom: none; }
+      section { padding: 68px 5%; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <img src="ghalla_logo_transparent%20(3).png" alt="غلة الوادي للصناعات الغذائية" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about"   data-i18n="nav.about">رؤيتنا ورسالتنا</a></li>
+      <li><a href="#values"  data-i18n="nav.values">قيمنا</a></li>
+      <li><a href="#goals"   data-i18n="nav.goals">أهدافنا</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">تواصل معنا</a></li>
+      <li><button class="lang-toggle" id="langBtn" onclick="toggleLang()">EN</button></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="القائمة" onclick="toggleDrawer()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer" id="drawer">
+    <a href="#about"   data-i18n="nav.about"   onclick="closeDrawer()">رؤيتنا ورسالتنا</a>
+    <a href="#values"  data-i18n="nav.values"  onclick="closeDrawer()">قيمنا</a>
+    <a href="#goals"   data-i18n="nav.goals"   onclick="closeDrawer()">أهدافنا</a>
+    <a href="#contact" data-i18n="nav.contact" onclick="closeDrawer()">تواصل معنا</a>
+    <button class="lang-toggle" id="langBtnDrawer" onclick="toggleLang()">EN</button>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-visual reveal">
+        <img src="ghalla_logo_transparent%20(3).png" alt="غلة الوادي" />
+      </div>
+      <div class="hero-text reveal">
+        <div class="hero-badge" data-i18n="hero.badge">شركة غلة الوادي للصناعات الغذائية</div>
+        <h1 class="hero-title" data-i18n-html="hero.title">
+          علامة وطنية<br><em>رائدة في الجودة والثقة</em>
+        </h1>
+        <p class="hero-slogan" data-i18n="hero.slogan">
+          من خيرات الوادي نصنع جودة تثق بها الأجيال.
+        </p>
+        <div class="hero-cta">
+          <a href="#about" class="btn btn-primary" data-i18n="hero.cta1">اكتشف قصتنا</a>
+          <a href="#goals" class="btn btn-outline" data-i18n="hero.cta2">أهدافنا الاستراتيجية</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <div id="pillars">
+    <div class="pillars-row reveal">
+      <div class="pillar">
+        <div class="pillar-icon">🏆</div>
+        <div class="pillar-label" data-i18n="pillar.1">أعلى معايير الجودة</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌿</div>
+        <div class="pillar-label" data-i18n="pillar.2">منتجات طبيعية وصحية</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌍</div>
+        <div class="pillar-label" data-i18n="pillar.3">توسع إقليمي</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🤝</div>
+        <div class="pillar-label" data-i18n="pillar.4">دعم المزارعين المحليين</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISION & MISSION -->
+  <section id="about">
+    <div class="center reveal">
+      <div class="section-tag" data-i18n="about.tag">من نحن</div>
+      <h2 class="section-title" data-i18n="about.title">رؤيتنا ورسالتنا</h2>
+      <p class="section-subtitle center" data-i18n="about.subtitle">نبني مستقبلاً غذائياً آمناً ومستداماً تحت مظلة الجودة والأصالة الوطنية</p>
+    </div>
+    <div class="vm-grid reveal">
+      <div class="vm-card">
+        <div class="vm-icon">🔭</div>
+        <h3 data-i18n="vision.title">رؤيتنا</h3>
+        <p data-i18n="vision.text">أن تكون شركة غلة الوادي للصناعات الغذائية علامةً وطنيةً رائدةً في صناعة الأغذية، وأن تصل منتجاتنا إلى الأسواق المحلية والإقليمية باعتبارها رمزاً للجودة والثقة والأصالة، مساهمةً في تعزيز الأمن الغذائي والتنمية المستدامة.</p>
+      </div>
+      <div class="vm-card">
+        <div class="vm-icon">🎯</div>
+        <h3 data-i18n="mission.title">رسالتنا</h3>
+        <p data-i18n="mission.text">نلتزم بإنتاج وتقديم منتجات غذائية آمنة وصحية وعالية الجودة، مستمدة من خيرات الطبيعة وأفضل الممارسات الصناعية الحديثة، بما يلبي احتياجات المستهلكين ويحقق قيمة مستدامة لعملائنا وشركائنا ومجتمعنا.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section id="values">
+    <div class="center reveal">
+      <div class="section-tag" data-i18n="values.tag">ما يميزنا</div>
+      <h2 class="section-title" data-i18n="values.title">قيمنا الجوهرية</h2>
+      <p class="section-subtitle center" data-i18n="values.subtitle">المبادئ التي تقود كل قرار وتوجّه كل خطوة في مسيرة غلة الوادي</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-icon">⭐</div>
+        <h4 data-i18n="v1.title">الجودة والتميز</h4>
+        <p data-i18n="v1.text">نحرص على تطبيق أعلى معايير الجودة والسلامة الغذائية في جميع مراحل الإنتاج لضمان تقديم منتجات تفوق توقعات عملائنا.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">🤲</div>
+        <h4 data-i18n="v2.title">النزاهة والشفافية</h4>
+        <p data-i18n="v2.text">نؤمن بأن الثقة تُبنى على الصدق والالتزام والوضوح في جميع تعاملاتنا وشراكاتنا.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">💡</div>
+        <h4 data-i18n="v3.title">الابتكار والتطوير المستمر</h4>
+        <p data-i18n="v3.text">نسعى باستمرار إلى تطوير منتجاتنا وعملياتنا بما يواكب احتياجات السوق وتطلعات المستهلكين.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">🌍</div>
+        <h4 data-i18n="v4.title">المسؤولية الاجتماعية</h4>
+        <p data-i18n="v4.text">نلتزم بدعم المجتمع المحلي والمساهمة في التنمية الاقتصادية والحفاظ على البيئة والموارد الطبيعية.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">👥</div>
+        <h4 data-i18n="v5.title">احترام العملاء</h4>
+        <p data-i18n="v5.text">يُعد رضا عملائنا محور اهتمامنا وأساس نجاحنا واستمرارنا.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">🤝</div>
+        <h4 data-i18n="v6.title">العمل بروح الفريق</h4>
+        <p data-i18n="v6.text">نؤمن بأن التعاون والاحترام المتبادل وتمكين العاملين هي الركائز الأساسية لتحقيق التميز المؤسسي.</p>
+      </div>
+      <div class="value-card reveal" style="grid-column: 1 / -1; max-width: 380px; margin: 0 auto; width: 100%;">
+        <div class="value-icon">♻️</div>
+        <h4 data-i18n="v7.title">الاستدامة</h4>
+        <p data-i18n="v7.text">نعمل على بناء مستقبل مستدام من خلال الاستخدام الأمثل للموارد وتطبيق ممارسات إنتاج مسؤولة وصديقة للبيئة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section id="goals">
+    <div class="goals-layout">
+      <div class="goals-intro reveal">
+        <div class="section-tag" data-i18n="goals.tag">استراتيجيتنا</div>
+        <h2 class="section-title" data-i18n="goals.title">أهدافنا الاستراتيجية</h2>
+        <p class="section-subtitle" data-i18n="goals.subtitle">خارطة طريقنا نحو ريادة الصناعة الغذائية الوطنية والإقليمية</p>
+        <div class="goals-accent">
+          <span>🌾</span>
+          <span data-i18n="goals.accent">من خيرات الوادي نصنع جودة تثق بها الأجيال</span>
+        </div>
+      </div>
+      <div class="goals-list">
+        <div class="goal-item reveal"><div class="goal-num">١</div><p data-i18n="g1">تقديم منتجات غذائية وطنية عالية الجودة تلبي احتياجات المستهلك وتنافس المنتجات الإقليمية والعالمية.</p></div>
+        <div class="goal-item reveal"><div class="goal-num">٢</div><p data-i18n="g2">تعزيز مكانة العلامة التجارية لشركة غلة الوادي في السوق المحلية والتوسع نحو الأسواق الخارجية.</p></div>
+        <div class="goal-item reveal"><div class="goal-num">٣</div><p data-i18n="g3">تطبيق أفضل أنظمة الجودة وسلامة الغذاء وفق المعايير الدولية.</p></div>
+        <div class="goal-item reveal"><div class="goal-num">٤</div><p data-i18n="g4">الاستثمار في التكنولوجيا الحديثة لرفع كفاءة الإنتاج وتحسين الجودة وخفض التكاليف.</p></div>
+        <div class="goal-item reveal"><div class="goal-num">٥</div><p data-i18n="g5">دعم المزارعين والموردين المحليين وتعزيز سلاسل الإمداد الوطنية.</p></div>
+        <div class="goal-item reveal"><div class="goal-num">٦</div><p data-i18n="g6">تطوير الموارد البشرية وبناء كوادر وطنية مؤهلة وقادرة على الابتكار والتميز.</p></div>
+        <div class="goal-item reveal"><div class="goal-num">٧</div><p data-i18n="g7">تحقيق نمو اقتصادي مستدام يوازن بين الربحية والمسؤولية الاجتماعية والبيئية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOGAN -->
+  <section id="slogan">
+    <div class="slogan-inner reveal">
+      <div class="slogan-mark">"</div>
+      <blockquote data-i18n-html="slogan">
+        من خيرات الوادي<br><em>نصنع جودة تثق بها الأجيال.</em>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="ghalla_logo_transparent%20(3).png" alt="غلة الوادي للصناعات الغذائية" />
+        </div>
+        <p data-i18n="footer.brand">علامة وطنية رائدة تسعى إلى تعزيز الأمن الغذائي وتقديم منتجات آمنة وصحية عالية الجودة مستمدة من خيرات الطبيعة.</p>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer.links.title">روابط سريعة</h5>
+        <ul>
+          <li><a href="#about"  data-i18n="nav.about">رؤيتنا ورسالتنا</a></li>
+          <li><a href="#values" data-i18n="nav.values">قيمنا</a></li>
+          <li><a href="#goals"  data-i18n="goals.title">أهدافنا الاستراتيجية</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="nav.contact">تواصل معنا</h5>
+        <ul>
+          <li><a href="mailto:Gahaltalwadi@gmail.com">📧 Gahaltalwadi@gmail.com</a></li>
+          <li><a href="tel:+218912147097">📞 ‎+218 91 214 7097</a></li>
+          <li><a href="tel:+218913966636">📞 ‎+218 91 396 6636</a></li>
+          <li><a href="https://maps.google.com/?q=سوق+الأحد+طرابلس+ليبيا" target="_blank">📍 <span data-i18n="footer.address">سوق الأحد, طرابلس، ليبيا</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" data-i18n="footer.copy">
+      © ٢٠٢٦ شركة غلة الوادي للصناعات الغذائية. جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <script>
+    /* ── TRANSLATIONS ── */
+    const translations = {
+      ar: {
+        'nav.about':   'رؤيتنا ورسالتنا',
+        'nav.values':  'قيمنا',
+        'nav.goals':   'أهدافنا',
+        'nav.contact': 'تواصل معنا',
+
+        'hero.badge':  'شركة غلة الوادي للصناعات الغذائية',
+        'hero.title':  'علامة وطنية<br><em>رائدة في الجودة والثقة</em>',
+        'hero.slogan': 'من خيرات الوادي نصنع جودة تثق بها الأجيال.',
+        'hero.cta1':   'اكتشف قصتنا',
+        'hero.cta2':   'أهدافنا الاستراتيجية',
+
+        'pillar.1': 'أعلى معايير الجودة',
+        'pillar.2': 'منتجات طبيعية وصحية',
+        'pillar.3': 'توسع إقليمي',
+        'pillar.4': 'دعم المزارعين المحليين',
+
+        'about.tag':      'من نحن',
+        'about.title':    'رؤيتنا ورسالتنا',
+        'about.subtitle': 'نبني مستقبلاً غذائياً آمناً ومستداماً تحت مظلة الجودة والأصالة الوطنية',
+
+        'vision.title': 'رؤيتنا',
+        'vision.text':  'أن تكون شركة غلة الوادي للصناعات الغذائية علامةً وطنيةً رائدةً في صناعة الأغذية، وأن تصل منتجاتنا إلى الأسواق المحلية والإقليمية باعتبارها رمزاً للجودة والثقة والأصالة، مساهمةً في تعزيز الأمن الغذائي والتنمية المستدامة.',
+        'mission.title':'رسالتنا',
+        'mission.text': 'نلتزم بإنتاج وتقديم منتجات غذائية آمنة وصحية وعالية الجودة، مستمدة من خيرات الطبيعة وأفضل الممارسات الصناعية الحديثة، بما يلبي احتياجات المستهلكين ويحقق قيمة مستدامة لعملائنا وشركائنا ومجتمعنا.',
+
+        'values.tag':      'ما يميزنا',
+        'values.title':    'قيمنا الجوهرية',
+        'values.subtitle': 'المبادئ التي تقود كل قرار وتوجّه كل خطوة في مسيرة غلة الوادي',
+
+        'v1.title': 'الجودة والتميز',
+        'v1.text':  'نحرص على تطبيق أعلى معايير الجودة والسلامة الغذائية في جميع مراحل الإنتاج لضمان تقديم منتجات تفوق توقعات عملائنا.',
+        'v2.title': 'النزاهة والشفافية',
+        'v2.text':  'نؤمن بأن الثقة تُبنى على الصدق والالتزام والوضوح في جميع تعاملاتنا وشراكاتنا.',
+        'v3.title': 'الابتكار والتطوير المستمر',
+        'v3.text':  'نسعى باستمرار إلى تطوير منتجاتنا وعملياتنا بما يواكب احتياجات السوق وتطلعات المستهلكين.',
+        'v4.title': 'المسؤولية الاجتماعية',
+        'v4.text':  'نلتزم بدعم المجتمع المحلي والمساهمة في التنمية الاقتصادية والحفاظ على البيئة والموارد الطبيعية.',
+        'v5.title': 'احترام العملاء',
+        'v5.text':  'يُعد رضا عملائنا محور اهتمامنا وأساس نجاحنا واستمرارنا.',
+        'v6.title': 'العمل بروح الفريق',
+        'v6.text':  'نؤمن بأن التعاون والاحترام المتبادل وتمكين العاملين هي الركائز الأساسية لتحقيق التميز المؤسسي.',
+        'v7.title': 'الاستدامة',
+        'v7.text':  'نعمل على بناء مستقبل مستدام من خلال الاستخدام الأمثل للموارد وتطبيق ممارسات إنتاج مسؤولة وصديقة للبيئة.',
+
+        'goals.tag':      'استراتيجيتنا',
+        'goals.title':    'أهدافنا الاستراتيجية',
+        'goals.subtitle': 'خارطة طريقنا نحو ريادة الصناعة الغذائية الوطنية والإقليمية',
+        'goals.accent':   'من خيرات الوادي نصنع جودة تثق بها الأجيال',
+
+        'g1': 'تقديم منتجات غذائية وطنية عالية الجودة تلبي احتياجات المستهلك وتنافس المنتجات الإقليمية والعالمية.',
+        'g2': 'تعزيز مكانة العلامة التجارية لشركة غلة الوادي في السوق المحلية والتوسع نحو الأسواق الخارجية.',
+        'g3': 'تطبيق أفضل أنظمة الجودة وسلامة الغذاء وفق المعايير الدولية.',
+        'g4': 'الاستثمار في التكنولوجيا الحديثة لرفع كفاءة الإنتاج وتحسين الجودة وخفض التكاليف.',
+        'g5': 'دعم المزارعين والموردين المحليين وتعزيز سلاسل الإمداد الوطنية.',
+        'g6': 'تطوير الموارد البشرية وبناء كوادر وطنية مؤهلة وقادرة على الابتكار والتميز.',
+        'g7': 'تحقيق نمو اقتصادي مستدام يوازن بين الربحية والمسؤولية الاجتماعية والبيئية.',
+
+        'slogan': 'من خيرات الوادي<br><em>نصنع جودة تثق بها الأجيال.</em>',
+
+        'footer.brand':       'علامة وطنية رائدة تسعى إلى تعزيز الأمن الغذائي وتقديم منتجات آمنة وصحية عالية الجودة مستمدة من خيرات الطبيعة.',
+        'footer.links.title': 'روابط سريعة',
+        'footer.address':     'سوق الأحد, طرابلس، ليبيا',
+        'footer.copy':        '© ٢٠٢٦ شركة غلة الوادي للصناعات الغذائية. جميع الحقوق محفوظة.',
+      },
+
+      en: {
+        'nav.about':   'Vision & Mission',
+        'nav.values':  'Our Values',
+        'nav.goals':   'Our Goals',
+        'nav.contact': 'Contact Us',
+
+        'hero.badge':  'Ghalla Alwadi Food Industries',
+        'hero.title':  'A National Brand<br><em>Leading in Quality & Trust</em>',
+        'hero.slogan': 'From the valley\'s bounty, we craft quality trusted by generations.',
+        'hero.cta1':   'Discover Our Story',
+        'hero.cta2':   'Strategic Goals',
+
+        'pillar.1': 'Highest Quality Standards',
+        'pillar.2': 'Natural & Healthy Products',
+        'pillar.3': 'Regional Expansion',
+        'pillar.4': 'Supporting Local Farmers',
+
+        'about.tag':      'About Us',
+        'about.title':    'Vision & Mission',
+        'about.subtitle': 'Building a safe, sustainable food future grounded in quality and national authenticity.',
+
+        'vision.title': 'Our Vision',
+        'vision.text':  'For Ghalla Alwadi Food Industries to become a leading national brand in food manufacturing, with our products reaching local and regional markets as a symbol of quality, trust, and authenticity — contributing to food security and sustainable development.',
+        'mission.title':'Our Mission',
+        'mission.text': 'We are committed to producing and delivering safe, healthy, and high-quality food products, derived from nature\'s finest and the best modern industrial practices — meeting consumer needs and creating sustainable value for our customers, partners, and community.',
+
+        'values.tag':      'What Sets Us Apart',
+        'values.title':    'Our Core Values',
+        'values.subtitle': 'The principles that guide every decision and every step in Ghalla Alwadi\'s journey.',
+
+        'v1.title': 'Quality & Excellence',
+        'v1.text':  'We uphold the highest standards of quality and food safety at every stage of production, ensuring our products exceed our customers\' expectations.',
+        'v2.title': 'Integrity & Transparency',
+        'v2.text':  'We believe trust is built on honesty, commitment, and clarity in all our dealings and partnerships.',
+        'v3.title': 'Innovation & Development',
+        'v3.text':  'We continuously strive to develop our products and processes in line with market needs and consumer aspirations.',
+        'v4.title': 'Social Responsibility',
+        'v4.text':  'We are committed to supporting the local community and contributing to economic development while preserving the environment and natural resources.',
+        'v5.title': 'Customer Respect',
+        'v5.text':  'Our customers\' satisfaction is the cornerstone of our attention and the foundation of our success and continuity.',
+        'v6.title': 'Teamwork',
+        'v6.text':  'We believe that collaboration, mutual respect, and employee empowerment are the essential pillars of institutional excellence.',
+        'v7.title': 'Sustainability',
+        'v7.text':  'We work toward a sustainable future through optimal use of resources and the application of responsible, environmentally friendly production practices.',
+
+        'goals.tag':      'Our Strategy',
+        'goals.title':    'Strategic Goals',
+        'goals.subtitle': 'Our roadmap toward leading the national and regional food industry.',
+        'goals.accent':   'From the valley\'s bounty, we craft quality trusted by generations.',
+
+        'g1': 'Deliver high-quality national food products that meet consumer needs and compete with regional and global alternatives.',
+        'g2': 'Strengthen Ghalla Alwadi\'s brand position in the local market and expand into international markets.',
+        'g3': 'Implement best-in-class quality and food safety systems in accordance with international standards.',
+        'g4': 'Invest in modern technology to enhance production efficiency, improve quality, and reduce costs.',
+        'g5': 'Support local farmers and suppliers and strengthen national supply chains.',
+        'g6': 'Develop human resources and build qualified national talent capable of innovation and excellence.',
+        'g7': 'Achieve sustainable economic growth that balances profitability with social and environmental responsibility.',
+
+        'slogan': 'From the valley\'s bounty,<br><em>we craft quality trusted by generations.</em>',
+
+        'footer.brand':       'A leading national brand dedicated to enhancing food security and delivering safe, healthy, high-quality products derived from nature\'s finest.',
+        'footer.links.title': 'Quick Links',
+        'footer.address':     'Sunday Market, Tripoli, Libya',
+        'footer.copy':        '© 2026 Ghalla Alwadi Food Industries. All rights reserved.',
+      }
+    };
+
+    /* ── DRAWER ── */
+    function toggleDrawer() {
+      const drawer = document.getElementById('drawer');
+      const btn    = document.getElementById('hamburger');
+      drawer.classList.toggle('open');
+      btn.classList.toggle('open');
+      document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ── LANGUAGE SWITCHER ── */
+    let currentLang = 'ar';
+
+    function toggleLang() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      applyLang(currentLang);
+    }
+
+    function applyLang(lang) {
+      const t    = translations[lang];
+      const html = document.documentElement;
+      const label = lang === 'ar' ? 'EN' : 'عربي';
+
+      html.lang = lang;
+      html.dir  = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent      = label;
+      document.getElementById('langBtnDrawer').textContent = label;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          e.target.querySelectorAll('.value-card, .goal-item, .vm-card, .pillar').forEach((child, i) => {
+            setTimeout(() => child.classList.add('visible'), i * 70);
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── ACTIVE NAV ── */
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 100) current = sec.id; });
+      navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--green-dark)' : ''; });
+    });
+  </script>
+</body>
+</html>
